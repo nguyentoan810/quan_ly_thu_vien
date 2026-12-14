@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Thư Viện & Tài Liệu Môn Học</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Quản Lý Thư Viện & Tài Liệu Môn Học</h1>
+      <p>Lưu trữ, phân loại và theo dõi tiến độ đọc tài liệu học tập</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat-box">
+        <span>Tổng tài liệu</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Đã đọc</span>
+        <strong id="readCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Chưa đọc</span>
+        <strong id="unreadCount">0</strong>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Thêm tài liệu mới</h2>
+      <form id="docForm">
+        <input type="text" id="title" placeholder="Tên sách / tài liệu..." required />
+        <select id="subject" required>
+          <option value="">-- Chọn môn học --</option>
+          <option value="Lập trình Web">Lập trình Web</option>
+          <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+          <option value="Cấu trúc dữ liệu & Giải thuật">Cấu trúc dữ liệu & Giải thuật</option>
+          <option value="Mạng máy tính">Mạng máy tính</option>
+          <option value="Khác">Khác</option>
+        </select>
+        <input type="text" id="author" placeholder="Tác giả / Nguồn tài liệu..." required />
+        <input type="url" id="link" placeholder="Link tài liệu (Google Drive, GitHub, PDF...)" />
+        <textarea id="note" rows="2" placeholder="Ghi chú ngắn gọn..."></textarea>
+        <button type="submit">Thêm tài liệu</button>
+      </form>
+    </section>
+
+    <section class="filter-section">
+      <input type="text" id="searchInput" placeholder="Tìm theo tên tài liệu hoặc tác giả..." />
+      <select id="filterSubject">
+        <option value="ALL">Tất cả môn học</option>
+        <option value="Lập trình Web">Lập trình Web</option>
+        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+        <option value="Cấu trúc dữ liệu & Giải thuật">Cấu trúc dữ liệu & Giải thuật</option>
+        <option value="Mạng máy tính">Mạng máy tính</option>
+        <option value="Khác">Khác</option>
+      </select>
+      <select id="filterStatus">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="READ">Đã đọc</option>
+        <option value="UNREAD">Chưa đọc</option>
+      </select>
+    </section>
+
+    <section class="list-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Tên tài liệu</th>
+            <th>Môn học</th>
+            <th>Tác giả</th>
+            <th>Ghi chú</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="docList"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
